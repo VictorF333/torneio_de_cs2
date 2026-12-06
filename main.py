@@ -1,172 +1,68 @@
-print(f'{"TORNEIO DE CS2":^30}')
+import arquivos as ar
+import relatorios as rl
 
-listaJogadores = []
+print(f"{"1° Torneio de CS2 do IFCN":^40}")
 
-def carregarJogadores():
-    arquivo = open("usuarios.txt", "r")
-    linhas = arquivo.readlines()
-    arquivo.close()
+while True:
+    listaJogadores = ar.carregar_jogadores()
+    listaEquipes = ar.carregar_esquipes(listaJogadores)
 
-    for linha in linhas:
-        dados = linha.strip().split(";")
+    print(f"{" MENU ":=^40}")
+    print(f"1 - Cadastrar Jogador")
+    print(f"2 - Listar Jogadores")
+    print(f"3 - Buscar Jogador")
+    print(f"4 - Lançar Pontuação")
+    print(f"5 - Listar Equipes")
+    print(f"6 - Ver Pontuações ")
+    print(f"7 - Relatórios")
+    print(f"0 - Sair")
 
-        if len(dados) == 3:
-            codigo = dados[0]
-            nome = dados[1]
-            equipe = dados[2]
-            listaJogadores.append((int(codigo), nome, equipe))
+    try:
+        escolha = int(input("Escolha: "))
 
-def cadastrarJogador():
-    print("=" * 20)
-    print("CADASTRAR JOGADOR")
-    print("=" * 20)
+        if escolha == 1:
+            print(f"{" Cadastrar Jogadores ":=^40}")
+            nome = input("Nome: ").strip().title()
+            equipe = input("equipe: ").strip().title()
+            jogador = (nome, equipe)
 
-    nome = input("Nome: ").strip().title()
-    equipe = input("Equipe: ").strip().title()
+            if ar.validar_jogador(jogador):
+                ar.cadastrar_jogador(jogador)
+            
+        elif escolha == 2:
+            print(f"{" Listar Jogadores ":=^40}")
+            if len(listaJogadores) == 0:
+                print("Nenhum jogador foi cadastrado ainda.")
+            else:
+                print("Código     Nome            Equipe")
+                print("----------------------------------")
+                for a, b, c in listaJogadores:
+                    print(f"{a:<10} {b:<15} {c}")
 
-    if nome == "":
-        print("O nome nao pode ficar vazio!")
-        return
+        elif escolha == 3:
+            print(f"{" Burcar Jogador "}")
+            nome = str(input("")).strip().lower()
 
-    if equipe == "":
-        print("O jogador nao pode ficar sem equipe!")
-        return
+            
 
-    for jogador in listaJogadores:
-        if nome in jogador and equipe in jogador:
-            print("Este jogador já foi cadastrado.")
-            return
+        elif escolha == 4:
+            print(f"{" Lançar Pontuação "}")
 
-    codigo = 0
-    for jogador in listaJogadores:
-        if jogador[0] > codigo:
-            codigo = jogador[0]
-    codigo += 1
+        elif escolha == 5:
+            print(f"{" Listar Equipes "}")
 
-    listaJogadores.append((codigo, nome, equipe))
+        elif escolha == 6:
+            print(f"{" Ver pontuação de uma equipe "}")
 
-    arquivo = open("usuarios.txt", "a")
-    arquivo.write(str(codigo) + ";" + nome + ";" + equipe + "\n")
-    arquivo.close()
-    print("Jogador cadastrado com sucesso!")
+        elif escolha == 7:
+            print(f"{"  "}")
 
-def listarJogadores():
-    print("=" * 40)
-    print(f'{"LISTA DE JOGADORES":^40}')
-    print("=" * 40)
+        elif escolha == 0:
+            print("Programa encerrado.")
+            break
 
-    if len(listaJogadores) == 0:
-        print("Nenhum jogador cadastrado.")
+        else:
+            print("Escolha somente uma das opções disponíveis.")
 
-    else:
-        print("Equipe         Nome           Equipe")
-        print("-"*40)
-        for jogador in listaJogadores:
-            print(f"{jogador[0]:<15}{jogador[1]:<15}{jogador[2]}")
-
-    print("-"*40)
-
-def buscarJogador():
-    print("=" * 40)
-    print("BUSCAR JOGADOR")
-    print("=" * 40)
-
-    busca = input("Digite o nome do jogador: ").strip().lower()
-    encontrado = False
-
-    if busca == "":
-        print("Digite um nome para buscar.")
-        return
-
-    for jogador in listaJogadores:
-        if busca in jogador[1].lower():
-            print("Dados sobre o jogador:")
-            print(f"Código: {jogador[0]}")
-            print(f"Nome: {jogador[1]}")
-            print(f"Equipe: {jogador[2]}")
-            encontrado = True
-
-    if not encontrado:
-        print("Jogador não encontrado.")
-
-def verEquipes():
-    equipes = {}
-    for c in range(0, len(listaJogadores)):
-        if listaJogadores[c][2] not in equipes.values():
-            equipes[str(100+c)] = listaJogadores[c][2]
-
-    print("-----------------------")
-    print("codigo     Equipe")
-    print("-----------------------")
-    for a, b in equipes.items():
-        print(f"{a:<10} {b}")
-
-def lancarPontuacao():
-    print("=" * 20)
-    print(f'{"Lançar Pontuação":^20}')
-    print("=" * 20)
-
-    codigo = input("O código da equipe: ").strip()
-    rodada = input("Rodada: ").strip()
-    valor = input("Pontuação: ").strip()
-
-    if codigo == '' or rodada == '' or valor == '':
-        print("Campo obrigatório, adicione as informações!")
-        return
-
-    arquivo = open("pontuacao.txt", "a")
-    arquivo.write(codigo + ";" + rodada + ";" + valor + "\n")
-    arquivo.close()
-    print("Pontuação cadastrada com sucesso!")
-
-    codigo = int(codigo)
-    rodada = int(rodada)
-    valor = int(valor)
-
-def verPontuacoes():
-    print("Em construção")
-
-def relatorios():
-    print("Em construção")
-
-
-carregarJogadores()
-opcao = ""
-
-while opcao != "0":
-    print("="*30)
-    print("1 - Cadastrar jogador")
-    print("2 - Listar jogadores")
-    print("3 - Buscar jogador")
-    print("4 - Ver Equipes")
-    print("5 - Lançar pontuação")
-    print("6 - Ver pontuações de uma equipe")
-    print("7 - Relatórios")
-    print("0 - Sair")
-    print("="*30)
-
-    opcao = input("Sua opção: ")
-
-    if opcao == "1":
-        cadastrarJogador()
-
-    elif opcao == "2":
-        listarJogadores()
-
-    elif opcao == "3":
-        buscarJogador()
-
-    elif opcao == "4":
-        verEquipes()
-
-    elif opcao == "5":
-        lancarPontuacao()
-
-    elif opcao == "6":
-        verPontuacoes()
-
-    elif opcao == "7":
-        relatorios()
-
-if opcao == "0":
-    print("Sistema encerrado!")
+    except:
+        print("Escolha somente números.")
