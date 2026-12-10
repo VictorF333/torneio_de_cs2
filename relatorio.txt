@@ -1,0 +1,9 @@
+Ranking dos 3 primeiros colocados:
+1 Lugar - equipe 101 (470 pontos)
+2 Lugar - equipe 103 (400 pontos)
+3 Lugar - equipe 100 (300 pontos)
+Equipes com melhor eficiencia (mais pontos por rodada):
+1 - equipe 100 (150.0 pontos p/ rodada)
+2 - equipe 103 (100.0 pontos p/ rodada)
+3 - equipe 101 (94.0 pontos p/ rodada)
+Media dos pontos: 236.00

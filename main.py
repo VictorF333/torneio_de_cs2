@@ -98,10 +98,13 @@ while True:
             print("---------------------------")
             print()
             melhorEficiencia = rl.eficiencia(pontuacoes)
-            print("Equipes com melhor eficiencia (mais pontos em menos rodadas):")
+            print("Equipes com melhor eficiencia (mais pontos por rodada):")
             for a in range(3):
                 print(f"{a+1}. {listaEquipes[melhorEficiencia[a][1]]} ({melhorEficiencia[a][0]} pontos p/ rodada)")
             print()
+
+            print(f"Média dos pontos: {rl.media_dos_pontos(pontuacoes):.2f}")
+            rl.salvar_relatorio(maisPontos, melhorEficiencia, pontuacoes)
 
         elif escolha == 0:
             print("Programa encerrado.")
