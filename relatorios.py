@@ -1,3 +1,5 @@
+from datetime import datetime
+
 def ranking(lista: list) -> list:
     ranking = []
     for a,b,c in lista:
@@ -24,7 +26,9 @@ def media_dos_pontos(lista:list) -> float:
     return media
 
 def salvar_relatorio(lista1: list, lista2: list, lista3:list, arquivo: str = "relatorio.txt") -> None:
+    agora = datetime.now()
     ar = open(arquivo, "w")
+    ar.write(f"Relatorio - {agora.strftime("%d/%m/%Y %H:%M")}\n")
     ar.write("Ranking dos 3 primeiros colocados:\n")
     for a in range(3):
         ar.write(f"{a+1} Lugar - equipe {lista1[a][1]} ({lista1[a][0]} pontos)\n")
