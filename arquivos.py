@@ -11,7 +11,8 @@ def carregar_jogadores(arquivo: str = "usuarios.txt") -> list:
 
     return lista
 
-def carregar_esquipes(lista: list) -> dict:
+
+def carregar_equipes(lista: list) -> dict:
     equipes = {}
     codigo = 100
 
@@ -22,6 +23,7 @@ def carregar_esquipes(lista: list) -> dict:
 
     return equipes
 
+
 def validar_jogador(jogador: tuple) -> bool:
     if jogador[0] == "" or jogador[1] == "":
         print("Nenhum dado pode ficar vazio.")
@@ -31,8 +33,9 @@ def validar_jogador(jogador: tuple) -> bool:
             if jogador[0] in a:
                 print("Esse jogador já foi adicionado.")
                 return False
-        print(">>> Jogador adcionado! <<<")
+        print(">>> Jogador adicionado! <<<")
         return True
+
 
 def cadastrar_jogador(jogador: tuple, arquivo: str = "usuarios.txt") -> None:
     codigo = 0
@@ -44,3 +47,32 @@ def cadastrar_jogador(jogador: tuple, arquivo: str = "usuarios.txt") -> None:
     ar.write(f"{codigo};{jogador[0]};{jogador[1]}\n")
     ar.close()
 
+
+def lancar_pontuacao(codEquipe: int, rodada: int, valor: int, arquivo: str = "pontuacoes.txt") -> None:
+    ar = open(arquivo, "a")
+    ar.write(f"{codEquipe};{rodada};{valor}\n")
+    ar.close()
+
+
+def carregar_pontuacoes(dicio: dict, arquivo: str = "pontuacoes.txt") -> list:
+    ar = open(arquivo, "r")
+    linhas = ar.readlines()
+    ar.close()
+    pontuacoesPorEquipe = []
+    tabelaPontuacoes = []
+
+    for linha in linhas:
+        linha = linha[:-1]
+        dados = linha.split(";")
+        tabelaPontuacoes.append(dados)
+
+    for equipe in dicio.keys():
+        linha = [equipe, 0, 0]
+        for dados in tabelaPontuacoes:
+            if equipe == dados[0]:
+                linha[1] += int(dados[1])
+                linha[2] += int(dados[2])
+        pontuacoesPorEquipe.append(tuple(linha))
+
+    return pontuacoesPorEquipe
+    
