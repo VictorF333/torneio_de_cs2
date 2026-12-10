@@ -40,10 +40,23 @@ while True:
                     print(f"{a:<10} {b:<15} {c}")
 
         elif escolha == 3:
-            print(f"{" Burcar Jogador "}")
+            print(f"{" Burcar Jogador ":=^40}")
             nome = str(input("")).strip().lower()
+            encontrado = False
 
+            if nome == "":
+                print("Um nome deve ser informado.")
             
+            for jogador in listaJogadores:
+                if nome in jogador[1].lower():
+                    print("Dados sobre o jogador:")
+                    print(f"Código: {jogador[0]}")
+                    print(f"Nome: {jogador[1]}")
+                    print(f"Equipe: {jogador[2]}")
+                    encontrado = True
+
+            if not encontrado:
+                print("Jogador não encontrado")
 
         elif escolha == 4:
             print(f"{" Lançar Pontuação "}")

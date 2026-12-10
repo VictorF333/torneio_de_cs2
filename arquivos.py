@@ -44,5 +44,3 @@ def cadastrar_jogador(jogador: tuple, arquivo: str = "usuarios.txt") -> None:
     ar.write(f"{codigo};{jogador[0]};{jogador[1]}\n")
     ar.close()
 
-def buscar_jogador(nome: str) -> bool:
-    pass
